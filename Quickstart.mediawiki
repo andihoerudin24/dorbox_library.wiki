@@ -1,0 +1,76 @@
+# Quickstart
+
+The usage is quite simple. The Dropbox service class houses all the methods (most of them, for now) needed to interact with the Dropbox API.
+
+add files in your env
+
+ 1. DROPBOX_APP_KEY=app_key
+ 2. DROPBOX_APP_SECRET=app_Secret
+ 3. DROPBOX_CODE=dropbox_code
+
+to get dropboxcode you can copy this https://www.dropbox.com/oauth2/authorize?client_id=<clientid>&response_type=code&token_access_type=offline. 
+replace <clientid> with your clientid that you got from your dropbox account and paste it in the browser
+
+to get token use this command 
+  use Andihoerudin\Dropbox\DropboxService;
+  $tes = (new DropboxService())
+         ->setAppKey(env('DROPBOX_APP_KEY'))
+         ->setAppSecret(env('DROPBOX_APP_SECRET')) 
+         ->setPath('/storage/logo/'.$filename)
+         ->setContents($file)
+         ->upload();
+
+
+to upload file use
+ 
+ use Andihoerudin\Dropbox\DropboxService;
+ $tes = (new DropboxService())
+         ->setAppKey(env('DROPBOX_APP_KEY'))
+         ->setAppSecret(env('DROPBOX_APP_SECRET')) 
+         ->setPath('/storage/logo/'.$filename)
+         ->setContents($file)
+         ->upload();
+
+to upload file & share file
+ 
+ use Andihoerudin\Dropbox\DropboxService;
+ $tes = (new DropboxService())
+           ->setAppKey(env('DROPBOX_APP_KEY'))
+           ->setAppSecret(env('DROPBOX_APP_SECRET')) 
+           ->setPath('/storage/logo/'.$filename)
+           ->setContents($file)
+           ->setPublish(true)
+           ->upload();
+
+
+to get list file
+ 
+ use Andihoerudin\Dropbox\DropboxService;
+ $tes = (new DropboxService())
+           ->setAppKey(env('DROPBOX_APP_KEY'))
+           ->setAppSecret(env('DROPBOX_APP_SECRET')) 
+           ->setPath('/storage/logo/')
+           ->listFile();
+
+
+to share file
+ 
+ use Andihoerudin\Dropbox\DropboxService;
+ $tes = (new DropboxService())
+           ->setAppKey(env('DROPBOX_APP_KEY'))
+           ->setAppSecret(env('DROPBOX_APP_SECRET')) 
+           ->setPath('/storage/logo/andi.jpeg')
+           ->sharelink();
+
+
+to deletefile file
+ 
+ use Andihoerudin\Dropbox\DropboxService;
+ $tes = (new DropboxService())
+           ->setAppKey(env('DROPBOX_APP_KEY'))
+           ->setAppSecret(env('DROPBOX_APP_SECRET')) 
+           ->setPath('/storage/logo/andi.jpeg')
+           ->deleteFile();
+    
+
+
